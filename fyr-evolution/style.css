@@ -81,6 +81,8 @@ canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%
 .camp-picture { position: absolute; inset: 0; background: linear-gradient(#070B18, #101A30 60%, #23304A 80%, #04050A 80.5%); }
 .camp-text { position: relative; padding: clamp(4rem, 13vh, 8rem) var(--edge) 0; max-width: calc(44rem + var(--edge)); }
 .camp-text p { margin: 1rem 0 1.1rem; max-width: 33rem; }
+.camp footer a { color: var(--amber); text-underline-offset: .3em; }
+.camp footer a:hover { color: #FFE0AE; }
 .camp footer { position: relative; padding: 1.5rem var(--edge); color: var(--cold); font-size: 1.05rem; }
 
 /* ----------------------------------------------------------------- small */

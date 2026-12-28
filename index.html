@@ -13,6 +13,7 @@
     body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: clamp(1.5rem, 6.5vh, 5rem) clamp(1.25rem, 5.2vw, 6rem); background: linear-gradient(#070B18, #16233F 62%, #6A5068); color: #FBF1E2; font: 400 clamp(1.25rem, 1rem + .95vw, 1.75rem)/1.4 Federo, "Gill Sans", Optima, Candara, sans-serif; }
     h1 { font-weight: 400; font-size: min(26vw, 46vh); line-height: .9; letter-spacing: -.012em; margin-left: -.045em; }
     p { max-width: 30ch; }
+    p + p { margin-top: .8em; }
     a { white-space: nowrap; color: #FFC56E; text-decoration-thickness: 2px; text-underline-offset: .3em; }
     a:hover { color: #FFE0AE; }
     a:focus-visible { outline: 2px solid #FFC56E; outline-offset: 6px; border-radius: 2px; }
@@ -20,6 +21,9 @@
 </head>
 <body>
   <h1>FALUF</h1>
-  <p>A new game studio. We are making <a href="fyr-evolution/">FYR: Evolution</a>, a survival game through eight ages of the earth.</p>
+  <div>
+    <p>A new game studio. We are making <a href="fyr-evolution/">FYR: Evolution</a>, a survival game through eight ages of the earth.</p>
+    <p>Write to us at <a href="mailto:info@faluf.com">info@faluf.com</a></p>
+  </div>
 </body>
 </html>
