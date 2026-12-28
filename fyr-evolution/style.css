@@ -1,0 +1,116 @@
+/* The look comes from the game: one typeface, sentence case, no boxes.
+   Warm white is for words, amber only for what can be clicked, red for danger. */
+@font-face { font-family: Federo; src: url("fonts/Federo-Regular.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --word: #FBF1E2;
+  --cold: #C3CEDA;
+  --amber: #FFC56E;
+  --danger: #FF8F70;
+  --night: #04070F;
+  --edge: clamp(1.25rem, 5.2vw, 6rem);
+  --step: 130vh;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--word); font: 400 clamp(1.125rem, .98rem + .5vw, 1.4rem)/1.5 Federo, "Gill Sans", Optima, Candara, sans-serif; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+ol, ul { list-style: none; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.04; }
+p { text-wrap: pretty; }
+canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* What can be clicked is amber and stands on a line of light, like in the game's menus. */
+.act { position: relative; display: inline-block; padding: .5em 0 .55em; border: 0; background: none; color: var(--amber); font: inherit; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.8rem); line-height: 1.2; text-decoration: none; cursor: pointer; }
+.act::after { content: ""; position: absolute; left: 0; right: 0; bottom: .3em; height: 2px; background: linear-gradient(90deg, var(--amber), rgba(255, 197, 110, .15)); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; transform: scaleX(.62); }
+.act:hover, .act:focus-visible { color: #FFE0AE; }
+.act:hover::after, .act:focus-visible::after { transform: none; box-shadow: 0 0 18px 2px rgba(255, 180, 80, .55); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 2px; }
+
+/* ------------------------------------------------------------------ walk */
+
+.walk { position: relative; height: calc(var(--step) * 8 + 100vh); }
+.stop { position: absolute; left: 0; width: 1px; height: var(--step); top: calc(var(--step) * var(--i)); pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(#16233F, #6A5068 58%, #E58A4E 81%, #0C0910 81.5%); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(4, 7, 14, .50), rgba(4, 7, 14, .30) 6%, rgba(4, 7, 14, .10) 12%, transparent 19%), linear-gradient(90deg, rgba(4, 7, 14, .50), rgba(4, 7, 14, .22) 34%, transparent 56%); pointer-events: none; }
+
+.hero { position: absolute; inset: 0; padding: clamp(1.5rem, 6.5vh, 5rem) var(--edge) 0; will-change: opacity, transform; }
+.hero h1 { font-size: min(14.2vw, 34vh); line-height: .95; letter-spacing: -.012em; margin-left: -.045em; white-space: nowrap; text-shadow: 0 0 .5em rgba(20, 16, 40, .35); }
+.hero-text { max-width: 33rem; margin-top: clamp(1rem, 2.6vh, 2rem); }
+.hero-text p { font-size: clamp(1.25rem, 1rem + .95vw, 1.75rem); line-height: 1.36; text-shadow: 0 1px 14px rgba(20, 14, 34, .7); }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem 2.6rem; margin-top: .7rem; }
+
+.bar { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; padding: 1.35rem var(--edge); text-shadow: 0 0 10px rgba(4, 7, 14, .85); }
+.bar .act { font-size: 1.25rem; padding-top: 0; }
+.name { color: var(--word); text-decoration: none; font-size: 1.35rem; }
+
+.age { position: absolute; left: var(--edge); top: clamp(5.4rem, 14.5vh, 9.5rem); width: min(33rem, 40vw); text-shadow: 0 1px 16px rgba(4, 7, 14, .55); will-change: opacity, transform; }
+.age h2 { font-size: clamp(2.6rem, min(5.6vw, 10.4vh), 5.6rem); line-height: .98; letter-spacing: -.01em; margin-left: -.035em; }
+.when { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); color: var(--cold); margin: .35em 0 .7em; }
+.age dl { margin-top: 1.05em; display: grid; gap: .2em; }
+.age dl div { display: flex; gap: 1em; }
+.age dt { color: var(--cold); flex: 0 0 5.1em; }
+.danger { color: var(--danger); }
+
+/* the timeline: the one line everything stands on */
+.line { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(1rem, 3.6vh, 2.4rem); }
+.line::before, .line-done { content: ""; position: absolute; top: 5px; left: 0; right: calc(100% / 8); height: 1px; background: rgba(251, 241, 226, .28); }
+.line-done { background: var(--word); transform: scaleX(0); transform-origin: left; }
+.line ol { display: grid; grid-template-columns: repeat(8, 1fr); }
+.line a { position: relative; display: block; padding: 1.35rem .6rem .5rem 0; color: var(--amber); text-decoration: none; font-size: clamp(.95rem, .8rem + .3vw, 1.125rem); line-height: 1.2; }
+.line a::before { content: ""; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #0B0E16; border: 1.5px solid rgba(251, 241, 226, .55); transition: background .3s, box-shadow .3s, border-color .3s; }
+.line a.been::before { background: var(--word); border-color: var(--word); }
+.line a:hover { color: #FFE0AE; }
+.line a[aria-current] { color: var(--word); }
+.line a[aria-current]::before { background: #FFF6E4; border-color: #FFF6E4; box-shadow: 0 0 0 5px rgba(255, 214, 150, .22), 0 0 22px 5px rgba(255, 196, 110, .55); }
+
+/* --------------------------------------------------------------- survive */
+
+.survive { background: linear-gradient(#020308, #050A16 40%, #070B18); padding: clamp(5rem, 15vh, 10rem) var(--edge) clamp(3rem, 9vh, 7rem); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); }
+.survive h2, .camp h2 { font-size: clamp(2.6rem, 5.6vw, 5.4rem); letter-spacing: -.01em; margin-left: -.035em; }
+.survive > h2 { position: sticky; top: 14vh; align-self: start; }
+.survive li { max-width: 40rem; }
+.survive li + li { margin-top: clamp(2.2rem, 5.5vh, 3.8rem); }
+.survive h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); margin-bottom: .35em; }
+.survive p, .camp p { color: var(--cold); }
+
+/* ------------------------------------------------------------------ camp */
+
+.camp { position: relative; min-height: 100vh; min-height: 100svh; background: #070B18; display: grid; align-content: space-between; overflow: hidden; }
+.camp-picture { position: absolute; inset: 0; background: linear-gradient(#070B18, #101A30 60%, #23304A 80%, #04050A 80.5%); }
+.camp-text { position: relative; padding: clamp(4rem, 13vh, 8rem) var(--edge) 0; max-width: calc(44rem + var(--edge)); }
+.camp-text p { margin: 1rem 0 1.1rem; max-width: 33rem; }
+.camp footer { position: relative; padding: 1.5rem var(--edge); color: var(--cold); font-size: 1.05rem; }
+
+/* ----------------------------------------------------------------- small */
+
+@media (max-width: 859px) and (max-aspect-ratio: 23/20) {
+  :root { --step: 115vh; }
+  .shade { background: linear-gradient(rgba(4, 7, 14, .30), transparent 24%, transparent 50%, rgba(4, 7, 14, .55) 62%); }
+  .hero h1 { font-size: min(23vw, 15vh); white-space: normal; line-height: .9; }
+  .hero-text { position: absolute; left: var(--edge); right: var(--edge); top: 60%; margin: 0; }
+  .bar { padding-block: 1rem; }
+  .age { top: 58.5%; width: auto; right: var(--edge); }
+  .age h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
+  .when { margin: .2em 0 .45em; font-size: 1.2rem; }
+  .age p, .age dl { font-size: 1.08rem; line-height: 1.38; }
+  .age dl { margin-top: .6em; }
+  .line li { height: 2.2rem; }
+  .line a { height: 100%; padding: 0; }
+  .line a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .survive { grid-template-columns: minmax(0, 1fr); }
+  .survive > h2 { position: static; }
+  .camp { min-height: 118vh; }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 23/20) {
+  .age { top: 4rem; } .age p, .age dl { font-size: 1rem; line-height: 1.35; } .when { margin: .2em 0 .4em; font-size: 1.15rem; } .age dl { margin-top: .5em; }
+  .hero h1 { font-size: min(12vw, 30vh); }
+}
+
+/* without scripts the page is simply read from top to bottom */
+html:not(.js) .walk { height: auto; }
+html:not(.js) .stop, html:not(.js) .line, html:not(.js) .bar, html:not(.js) canvas { display: none; }
+html:not(.js) .stage { position: static; height: auto; padding-bottom: 6rem; background: linear-gradient(#16233F, #33283F 30rem, #0B0E1A); }
+html:not(.js) .hero, html:not(.js) .age { position: static; width: auto; max-width: 40rem; }
+html:not(.js) .age { margin: 5rem var(--edge) 0; }

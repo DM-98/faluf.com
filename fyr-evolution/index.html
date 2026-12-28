@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FYR: Evolution</title>
+  <meta name="description" content="A survival game through eight ages, from the first people on earth to 2050. Alone, or up to four together.">
+  <meta name="theme-color" content="#16233F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23F2541B' d='M9 30 4 20l5-7 5-12 8 11 6 9-5 9z'/%3E%3Cpath fill='%23FFC04A' d='m12 30-3-7 4-5 3-7 5 8 2 5-3 6z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+
+  <!-- The walk: a tall section with a pinned picture. Scrolling moves the camera. -->
+  <section class="walk" id="top" aria-label="The eight ages">
+    <div class="stop" id="age-1" style="--i:1"></div>
+    <div class="stop" id="age-2" style="--i:2"></div>
+    <div class="stop" id="age-3" style="--i:3"></div>
+    <div class="stop" id="age-4" style="--i:4"></div>
+    <div class="stop" id="age-5" style="--i:5"></div>
+    <div class="stop" id="age-6" style="--i:6"></div>
+    <div class="stop" id="age-7" style="--i:7"></div>
+    <div class="stop" id="age-8" style="--i:8"></div>
+
+    <div class="stage">
+      <canvas id="light" aria-hidden="true"></canvas>
+      <canvas id="spark" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+
+      <div class="hero">
+        <h1>FYR: Evolution</h1>
+        <div class="hero-text">
+          <p>Survive eight ages of the earth, from the first people to 2050. Alone, or up to four together.</p>
+          <div class="actions">
+            <button type="button" class="act">Wishlist</button>
+            <a class="act" href="#age-1">Start walking</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <a class="name" href="#top">FYR: Evolution</a>
+        <button type="button" class="act">Wishlist</button>
+      </div>
+
+      <ol class="ages">
+        <li class="age">
+          <h2>The first people</h2>
+          <p class="when">300,000 years ago</p>
+          <p>You start with a stone in your hand. Everything in the forest is faster than you, and most of it hunts at night.</p>
+          <dl><div><dt>You carry</dt><dd>A stone</dd></div><div><dt>You face</dt><dd class="danger">The great cat</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The first hunters</h2>
+          <p class="when">40,000 years ago</p>
+          <p>Follow the mammoth through the ice and stay warm. The wolves and the cave bears are following you.</p>
+          <dl><div><dt>You carry</dt><dd>Spear, then bow and arrow</dd></div><div><dt>You face</dt><dd class="danger">The great mammoth</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The pyramids</h2>
+          <p class="when">2500 BC</p>
+          <p>The way leads down, into the tombs. Something very long lives under the sand.</p>
+          <dl><div><dt>You carry</dt><dd>Bronze sword</dd></div><div><dt>You face</dt><dd class="danger">The great snake</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>Rome</h2>
+          <p class="when">Year 80</p>
+          <p>Fight your way up from the cellars into the arena. You fight close, behind a shield.</p>
+          <dl><div><dt>You carry</dt><dd>Sword and shield, throwing spears</dd></div><div><dt>You face</dt><dd class="danger">Cerberus, the three-headed dog</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The castle</h2>
+          <p class="when">1200</p>
+          <p>Take the castle, one wall at a time. You choose where to break in. The stone figures come down from the walls to meet you.</p>
+          <dl><div><dt>You carry</dt><dd>Crossbow and catapult</dd></div><div><dt>You face</dt><dd class="danger">The dragon</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The canyon railway</h2>
+          <p class="when">1880</p>
+          <p>Bring the last train through the canyon. The sandworms are blind, but they hear you.</p>
+          <dl><div><dt>You carry</dt><dd>Revolver and dynamite</dd></div><div><dt>You face</dt><dd class="danger">The mother worm</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The empty city</h2>
+          <p class="when">Today</p>
+          <p>Get to the top of the tallest tower. Something moves behind the windows.</p>
+          <dl><div><dt>You carry</dt><dd>Modern rifle and night vision</dd></div><div><dt>You face</dt><dd class="danger">Something as tall as the towers</dd></div></dl>
+        </li>
+        <li class="age">
+          <h2>The space station</h2>
+          <p class="when">2050</p>
+          <p>Take back the station and save the earth below. There is no up and no down here: you fight floating.</p>
+          <dl><div><dt>You carry</dt><dd>Laser rifle and rail gun</dd></div><div><dt>You face</dt><dd class="danger">The one that came to take the earth</dd></div></dl>
+        </li>
+      </ol>
+
+      <nav class="line" aria-label="Timeline">
+        <span class="line-done"></span>
+        <ol>
+          <li><a href="#age-1"><span>300,000 years ago</span></a></li>
+          <li><a href="#age-2"><span>40,000 years ago</span></a></li>
+          <li><a href="#age-3"><span>2500 BC</span></a></li>
+          <li><a href="#age-4"><span>Year 80</span></a></li>
+          <li><a href="#age-5"><span>1200</span></a></li>
+          <li><a href="#age-6"><span>1880</span></a></li>
+          <li><a href="#age-7"><span>Today</span></a></li>
+          <li><a href="#age-8"><span>2050</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="survive">
+    <h2>How you survive</h2>
+    <ul>
+      <li><h3>Find it, or make it</h3><p>Weapons, clothes and tools lie where people would have left them. The rest you make yourself at a camp fire, from what you hunted and what you found.</p></li>
+      <li><h3>A newer weapon in every age</h3><p>You begin with a stone and end with a rail gun. No age gives you a weapon from after its time.</p></li>
+      <li><h3>Aim for the weak spot</h3><p>Every enemy has a place where a good shot counts three times. Nothing aims for you.</p></li>
+      <li><h3>Take something from every boss</h3><p>Each one leaves you a thing that opens ways you could not go before.</p></li>
+      <li><h3>First or third person</h3><p>One key changes the view, whenever you like.</p></li>
+      <li><h3>Nothing to buy your way through</h3><p>No loot boxes, no daily tasks, and nothing for sale that makes you stronger.</p></li>
+    </ul>
+  </section>
+
+  <section class="camp">
+    <div class="camp-picture">
+      <canvas id="camp-light" aria-hidden="true"></canvas>
+      <canvas id="camp-spark" aria-hidden="true"></canvas>
+    </div>
+    <div class="camp-text">
+      <h2>There is room at the fire</h2>
+      <p>Play alone, or with up to three friends. Everyone finds their own things, so nobody is robbed. Whoever falls can be helped up, and when all of you are down, you wake at the last fire.</p>
+      <button type="button" class="act">Wishlist</button>
+    </div>
+    <footer>FYR: Evolution is in development, made with Unreal Engine 5.</footer>
+  </section>
+
+</main>
+<script src="light.js"></script>
+<script src="cast.js"></script>
+<script src="places.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
